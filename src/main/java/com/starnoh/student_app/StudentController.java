@@ -16,4 +16,14 @@ public class StudentController {
     public List<Student> getStudents() {
         return repo.findAll();
     }
+
+    @RequestMapping("/addStudent")
+    public void addStudent() {
+        Student s = new Student();
+        s.setName("Starnoh");
+        s.setAge(37);
+
+        repo.save(s);
+
+    }
 }

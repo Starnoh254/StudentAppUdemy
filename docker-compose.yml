@@ -1,10 +1,10 @@
-version: "3.8"
-
 services:
   app:
     build: .
     ports:
       - "8080:8080"
+    networks:
+      - s-network
 
   postgres:
     image: postgres:latest
@@ -14,3 +14,14 @@ services:
       POSTGRES_DB: test_db
     ports:
       - "5433:5432"
+    networks:
+      - s-network
+    volumes:
+      - postgres-s-data:/var/lib/postgresql
+
+networks:
+  s-network:
+    driver: bridge
+
+volumes:
+  postgres-s-data:
